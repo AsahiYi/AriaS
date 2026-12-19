@@ -1,0 +1,13 @@
+[package]
+name = "lilas-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AriaS clean-room Rust core: bounded engine detector, save snapshot guard, KiriKiri bootstrap helper, and C ABI v1."
+
+[lib]
+name = "lilas_core"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# Zero third-party dependencies for fast offline cross-compilation and minimal binary footprint.
