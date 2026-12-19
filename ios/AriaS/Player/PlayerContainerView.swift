@@ -830,7 +830,7 @@ private struct LilaSGameLoadingStage: View {
     }
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack {
             (isLight ? Color.white : Color.black)
                 .ignoresSafeArea()
 
@@ -894,8 +894,9 @@ private struct LilaSGameLoadingStage: View {
                 }
             }
             .padding(.horizontal, 28)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .topLeading) {
             Button {
                 LilaSHaptics.light()
                 onBack()

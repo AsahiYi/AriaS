@@ -739,10 +739,19 @@ final class AriaSEngineSession: ObservableObject {
                 }
 
                 // Match user encoding, resource_language & font ONLY against fields declared by CoreApi.describe().
+                let effectiveFontPath: String? = {
+                    if let customFontPath, !customFontPath.isEmpty {
+                        return customFontPath
+                    }
+                    let bundledNoto = binaryURL
+                        .deletingLastPathComponent()
+                        .appendingPathComponent("Noto.otf")
+                    return FileManager.default.fileExists(atPath: bundledNoto.path) ? bundledNoto.path : nil
+                }()
                 var matchedConfigPairs = self.buildMatchedConfigPairs(
                     schema: loadedCore.configFields,
                     encoding: encoding,
-                    customFontPath: customFontPath,
+                    customFontPath: effectiveFontPath,
                     gameRootURL: gameRootURL
                 )
                 if frameworkName == "AriaSCMVS", let gameID,
