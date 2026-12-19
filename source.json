@@ -1,0 +1,56 @@
+{
+  "name": "AriaS Official Source",
+  "subtitle": "Native multi-engine visual novel player for iOS",
+  "description": "Official release feed for AriaS (by LilaS) — a native SwiftUI + Metal + Rust visual novel player for iOS 17.0+.",
+  "iconURL": "https://arias.yililas.com/assets/apple-touch-icon.png",
+  "headerURL": "https://arias.yililas.com/assets/vn-scene-ame.webp",
+  "website": "https://arias.yililas.com",
+  "tintColor": "#9E82B3",
+  "featuredApps": [
+    "com.lilasgal.app"
+  ],
+  "apps": [
+    {
+      "name": "AriaS",
+      "bundleIdentifier": "com.lilasgal.app",
+      "developerName": "AsahiYi",
+      "subtitle": "Native multi-engine visual novel player for iOS",
+      "localizedDescription": "AriaS is a native iOS visual novel player crafted with SwiftUI, Metal, and a zero-dependency Rust core. Collect your legally owned visual novels as album discs with Liquid Glass UI, adaptive 60Hz-to-15Hz Metal rendering, trilingual interface (ZH/JA/EN), and Bluetooth controller support.\n\nNo jailbreak, no JIT, zero tracking, and zero bundled copyrighted game files.",
+      "iconURL": "https://arias.yililas.com/assets/apple-touch-icon.png",
+      "tintColor": "#9E82B3",
+      "category": "games",
+      "screenshots": [
+        "https://arias.yililas.com/assets/vn-scene-ame.webp"
+      ],
+      "versions": [
+        {
+          "version": "0.3.5",
+          "buildVersion": "38",
+          "date": "2026-12-19T16:20:00+08:00",
+          "localizedDescription": "• Dual-source VNDB + Bangumi cover lookup with popularity ranking and manual candidate preview picker\n• Redesigned Light & Dark hand-drawn lilac loading stage with centered rotation layout\n• Repackaged & symbol-stripped AriaS*.framework runtimes with full iOS 26 compatibility across all engines\n• Trilingual UI (Simplified Chinese / Japanese / English) and privacy-clean local library",
+          "downloadURL": "https://github.com/AsahiYi/AriaS/releases/download/v0.3.5/AriaS-0.3.5-unsigned.ipa",
+          "size": 213478107,
+          "sha256": "5f4c960df361839d7ace22ff90ed40284d981d1b09c8f22b88ba1c20edd0838e",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "AriaS v0.3.5 Public Release",
+      "identifier": "arias-release-0-3-5",
+      "caption": "Dual-source cover preview, redesigned lilac loading stage, and full engine verification.",
+      "date": "2026-12-19T16:20:00+08:00",
+      "tintColor": "#9E82B3",
+      "imageURL": "https://arias.yililas.com/assets/vn-scene-ame.webp",
+      "notify": true,
+      "url": "https://github.com/AsahiYi/AriaS/releases/tag/v0.3.5",
+      "appID": "com.lilasgal.app"
+    }
+  ]
+}

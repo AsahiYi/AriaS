@@ -1,96 +1,168 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/icon-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/icon-light.webp">
+  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="120" style="border-radius: 26px;">
+</picture>
+
 # AriaS
 
-**AriaS** (by LilaS) is a native iOS visual novel player shell built with **SwiftUI**, **Metal**, and a zero-dependency **Rust** core (`lilas-core`).
+**将珍藏的故事，温柔捧在掌心。**  
+*献给 iPhone 与 iPad 的原生多引擎视觉小说播放器（SwiftUI · Metal · Rust）*
 
-> This repository publishes the clean-room iOS host application, Metal frame renderer, UI/UX layer, game archive importer, and Rust engine/encoding detector. Third-party native engine binaries are decoupled as dynamically loaded `AriaS*.framework` plugins and are not distributed in this repository.
+**简体中文** · [English](README_EN.md) · [日本語](README_JA.md)
+
+<p>
+  <a href="https://github.com/AsahiYi/AriaS/releases/latest">
+    <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
+  </a>
+  <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-463956?style=flat-square" alt="iOS 17.0+">
+  <img src="https://img.shields.io/badge/SwiftUI%20%2B%20Metal-Native-7C699A?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI + Metal">
+  <img src="https://img.shields.io/badge/Rust-lilas--core-5E4B78?style=flat-square&logo=rust&logoColor=white" alt="Rust Core">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-C9B5D6?style=flat-square" alt="MIT License">
+  </a>
+  <a href="https://arias.yililas.com">
+    <img src="https://img.shields.io/badge/Website-arias.yililas.com-9E82B3?style=flat-square&logo=safari&logoColor=white" alt="Website">
+  </a>
+</p>
+
+<p>
+  <a href="https://arias.yililas.com">官方网站</a> ·
+  <a href="https://github.com/AsahiYi/AriaS/releases/latest">下载最新版 IPA</a> ·
+  <a href="https://arias.yililas.com/privacy">隐私政策</a> ·
+  <a href="https://arias.yililas.com/support">技术支持 &amp; FAQ</a>
+</p>
+
+<br>
+
+<img src="https://arias.yililas.com/assets/vn-scene-ame.webp" alt="AriaS Showcase" width="820">
+
+</div>
 
 ---
 
-## Highlights
-
-- **Album-Inspired Library & Liquid Glass UI**: CD-disc cover browser, adaptive Light / Dark / System themes, custom 3-state app icons, and Metal-rendered brand intro.
-- **Zero-Dependency Rust Core (`lilas-core`)**: Fast bounded filesystem scanner that identifies 25+ visual novel & RPG engine layouts, detects cover artwork, recommends text encodings (`UTF-8` / `GBK` / `Big5` / `Shift-JIS`), and guards save-data snapshot backups.
-- **Unified Native Engine Host (`AriaSEngineSession`)**: Loads compliant `AriaS*.framework` dynamic libraries at runtime via a clean C ABI (`arias_engine_abi.h`), driving a 3-slot Metal texture ring with ProMotion refresh pacing, touch/gesture translation, and Bluetooth gamepad support (Xbox / DualSense / Switch Pro).
-- **Offline-First & Privacy-Clean**: Zero analytics, zero accounts, zero tracking. Optional cover lookup queries VNDB / Bangumi only when manually triggered by the user.
-- **Trilingual UI**: Instant in-app switching across Simplified Chinese, Japanese, and English.
+> [!NOTE]
+> **仓库范围说明**：本仓库仅开源 **AriaS 纯净 iOS 宿主壳**（SwiftUI 界面层、Metal 渲染管线、归档导入器、双源封面搜索，以及零第三方依赖的 Rust 识别与存档核心 `lilas-core`）。  
+> **本仓库不包含、不托管任何第三方游戏引擎源码、散装二进制框架或受版权保护的游戏内容。** 底层运行时均通过标准 C ABI（`arias_engine_abi.h`）以动态框架插件（`AriaS*.framework`）形式在运行期解耦加载。
 
 ---
 
-## Plugin Framework Naming
+## 核心特性
 
-AriaS discovers optional dynamic engine frameworks inside `AriaS.app/Frameworks/` through `EngineRegistry.swift`:
-
-| Engine Family | Framework Bundle |
+| 特性 | 说明 |
 | :--- | :--- |
-| KiriKiri2 | `AriaSKrKr.framework` |
+| **唱片书架与液态玻璃美学** | 专辑光盘式封面浏览、浅色 / 深色 / 跟随系统双境主题、三态自适应应用图标（含液态纯色玻璃）、Metal 渲染开屏与手绘紫丁香加载舞台 |
+| **原生 Metal 渲染与节能管线** | 三槽 `MTLTexture` 环形缓冲 + 9-tap Catmull-Rom 视网膜级清晰采样；静态阅读自动从 `60Hz` 降频至 `15Hz` 节能控温，轻触瞬间回升零延迟 |
+| **零依赖 Rust 核心 (`lilas-core`)** | 毫秒级有界 I/O 扫描 25+ 种视觉小说与 2D 引擎目录结构、自动推荐文字编码（UTF-8 / GBK / Big5 / Shift-JIS）并提供防越界原子存档快照 |
+| **顺手的触控与手柄交互** | 支持可自由拖拽的半透明悬浮球、全屏单/双/三指手势以及蓝牙手柄（Xbox / DualSense / Switch Pro）即连即用 |
+| **智能封面匹配与候选预览** | 导入时自动静默匹配封面，详情页支持并发检索 **VNDB + Bangumi** 并按热度重排、人工预览点选或相册自选 |
+| **私密离线 · 三语即切** | 零账号、零广告、零埋点追踪，全部收藏与存档仅存设备本地；应用内免重启实时切换 **简体中文 / 日本語 / English** |
+
+---
+
+## 获取与安装（iOS / iPadOS 17.0+，免越狱 · 无需 JIT）
+
+### 方式一：直接下载 IPA 安装
+1. 前往 [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) 下载最新的 `AriaS-<version>-unsigned.ipa`（附 `.sha256` 完整性校验值）。
+2. 使用 **SideStore**、**AltStore**、**LiveContainer** 或自签工具安装至 iPhone / iPad。
+3. 将您**合法拥有**的 PC 视觉小说目录或 ZIP 压缩包放入系统「文件」App 的 `AriaS` 目录，打开软件即可自动识别并生成光盘封面。
+
+### 方式二：添加 SideStore / AltStore 软件源（自动追更）
+在 SideStore / AltStore 的「Sources（软件源）」中添加以下源地址：
+
+```text
+https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
+```
+
+---
+
+## 动态插件命名契约（`AriaS*.framework`）
+
+`EngineRegistry.swift` 会在运行时扫描 `AriaS.app/Frameworks/` 下遵循统一 C ABI（[arias_engine_abi.h](ios/AriaS/Engine/arias_engine_abi.h)）的可选动态引擎框架：
+
+| 引擎生态 | 动态框架名称 |
+| :--- | :--- |
+| KiriKiri2 / Z | `AriaSKrKr.framework` |
 | Artemis Engine | `AriaSArtemis.framework` |
-| Siglus / RealLive / AVG32 | `AriaSSiglus.framework` |
+| Siglus / RealLive / AVG32 / UK2 | `AriaSSiglus.framework` |
 | BGI / Ethornell | `AriaSEthornell.framework` |
 | FVP / Favorite | `AriaSFVP.framework` |
 | SoftPAL | `AriaSSoftPAL.framework` |
 | CMVS / CVNS | `AriaSCMVS.framework` |
 | NScripter / ONScripter | `AriaSONS.framework` |
-| Multi-Engine 2D Core | `AriaSUnified.framework` |
+| Multi-Engine 2D Unified Core | `AriaSUnified.framework` |
 
 ---
 
-## Repository Structure
+## 仓库结构
 
 ```text
 AriaS/
 ├── ios/
-│   ├── project.yml                  # XcodeGen specification (iOS 17.0+)
+│   ├── project.yml                  # XcodeGen 工程清单（iOS 17.0+）
 │   └── AriaS/
-│       ├── App/                     # App entry point, orientation & window lifecycle
-│       ├── Bridge/                  # Swift <-> Rust C FFI bridge
-│       ├── Engine/                  # EngineRegistry, AriaSEngineSession, arias_engine_abi.h
-│       ├── Models/                  # GameItem, encoding & render mode models
-│       ├── Player/                  # Metal canvas, shaders, touch overlay, floating ball, gamepad
-│       ├── Resources/               # Brand intro assets & PrivacyInfo.xcprivacy
-│       ├── Services/                # Library store, ZIP64 extractor, diagnostics, cover lookup
-│       └── UI/                      # Album home, library, settings, localization, design system
+│       ├── App/                     # 入口、方向与窗口生命周期
+│       ├── Bridge/                  # Swift <-> Rust C FFI 桥接
+│       ├── Engine/                  # EngineRegistry、AriaSEngineSession、arias_engine_abi.h
+│       ├── Models/                  # 作品条目、文字编码与渲染模式模型
+│       ├── Player/                  # Metal 画布、着色器、触控层、悬浮球与手柄桥接
+│       ├── Resources/               # 品牌开屏资源与 PrivacyInfo.xcprivacy
+│       ├── Services/                # 游戏库管理、ZIP64 解压、诊断日志、封面检索
+│       └── UI/                      # 专辑首页、书架、设置、三语本地化与设计系统
 ├── rust/
 │   ├── Cargo.toml
-│   └── lilas-core/                  # Engine detector, save backup guard, C ABI v1
-└── scripts/
-    ├── build_rust_ios.sh            # Build LilaSCore.xcframework (device / simulator / both)
-    └── build_ipa_macos.sh           # Generate Xcode project & build unsigned IPA / Simulator .app
+│   └── lilas-core/                  # 零依赖引擎探测器、存档安全守护、C ABI v1
+├── scripts/
+│   ├── build_rust_ios.sh            # 编译 LilaSCore.xcframework（device / simulator / both）
+│   └── build_ipa_macos.sh           # 生成 Xcode 工程并构建无签名 IPA / 模拟器 App
+└── source.json                      # SideStore / AltStore 标准软件源清单
 ```
 
 ---
 
-## Building from Source (macOS)
+## 从源码构建（macOS）
 
-### Prerequisites
+### 环境要求
+- macOS + Xcode 16 或更高版本（iOS 17.0+ SDK）
+- Rust 工具链（`rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim`）
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen)（`brew install xcodegen`）
 
-- macOS with Xcode 16+ (iOS 17.0+ SDK)
-- Rust toolchain (`rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim`)
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
-
-### Run Rust Unit Tests
-
+### 运行 Rust 核心单元测试
 ```bash
 cargo test --manifest-path rust/Cargo.toml
 ```
 
-### Build iOS Simulator App or Unsigned IPA
-
+### 编译模拟器 App 或真机无签名 IPA
 ```bash
-# iOS Simulator Debug .app
+# 构建 iOS 模拟器 Debug .app
 ./scripts/build_ipa_macos.sh simulator
 
-# iOS Device Release unsigned IPA (outputs to out/AriaS-<version>-unsigned.ipa)
+# 构建 iOS 真机 Release 无签名 IPA（产物输出至 out/AriaS-<version>-unsigned.ipa）
 ./scripts/build_ipa_macos.sh device
 ```
 
-If you have prebuilt `AriaS*.framework` bundles, place them in `ios/Vendor/Frameworks/` (device `arm64`) or `ios/Vendor/SimFrameworks/` (simulator) before running `build_ipa_macos.sh`; the script will automatically embed and ad-hoc sign them.
+> 若您在本地持有自行构建的 `AriaS*.framework` 动态插件，可在执行 `build_ipa_macos.sh` 前将其放入 `ios/Vendor/Frameworks/`（真机 `arm64`）或 `ios/Vendor/SimFrameworks/`（模拟器），构建脚本将自动完成嵌入与签名校验。  
+> 如需构建面向 App Store 的合规变体，请在 `xcodebuild` 中传入 `SWIFT_ACTIVE_COMPILATION_CONDITIONS=APP_STORE`。
 
 ---
 
-## Legal & Disclaimer
+## 合规与免责声明
 
-AriaS does **not** include, link to, or distribute any copyrighted game data. Users are solely responsible for supplying legally owned personal copies of their games.
+AriaS 仅为纯本地多媒体与脚本运行容器，**不包含、不链接、亦不分发任何受版权保护的游戏本体、剧本、立绘或音频素材**。用户须自行准备并仅导入合法拥有的正版个人副本。
 
-## License
+## 开源许可
 
-The source code in this repository is licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+本仓库源代码基于 [MIT License](LICENSE) 开源；第三方接口与打包分发说明详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+<br>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/lilas-logo-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/lilas-logo-light.webp">
+    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="150">
+  </picture>
+  <p><sub>Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
+</div>
