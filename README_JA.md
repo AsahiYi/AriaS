@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
   </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
+    <img src="https://img.shields.io/badge/Release-v0.3.6-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.6">
   </a>
   <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-463956?style=flat-square" alt="iOS 17.0+">
   <img src="https://img.shields.io/badge/SwiftUI%20%2B%20Metal-Native-7C699A?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI + Metal">
@@ -80,7 +80,7 @@
 | 機能 | 概要 |
 | :--- | :--- |
 | **ディスク書棚 & Liquid Glass デザイン** | CD ディスク風カバーブラウザ、ライト / ダーク / システム連動テーマ、3 状態アプリアイコン、Metal 起動演出とライラック読込画面 |
-| **省電力 Metal レンダリングパイプライン** | 3 スロット `MTLTexture` リング + 9-tap Catmull-Rom 高精細スケーリング。静止画面では `60Hz` から `15Hz` へ自動省電力化し、操作時に即復帰 |
+| **省電力 Metal 描画 & 3 段階画質強化** | 3 スロット `MTLTexture` リングと即時切替可能な 3 段階画質強化（**標準 Catmull-Rom / FidelityFX CAS 鮮明化 / Apple MetalFX 空間超解像**）。静止画面では `60Hz` から `15Hz` へ自動省電力化し、操作時に即復帰 |
 | **外部依存ゼロの Rust コア (`lilas-core`)** | 25 種類以上のノベルゲーム構成を高速判定し、文字コード（UTF-8 / Shift-JIS / GBK / Big5）の自動推奨と安全なセーブスナップショット保護を提供 |
 | **快適なタッチ操作 & コントローラー対応** | 自由配置できる半透明フローティングメニュー、1〜3 本指ジェスチャー、Bluetooth ゲームパッド（Xbox / DualSense / Switch Pro）に対応 |
 | **高精度カバー検索 & 候補プレビュー** | 取込時の自動カバー取得に加え、詳細画面から **VNDB + Bangumi** を並列検索して候補一覧から選択可能 |
@@ -112,6 +112,7 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 | SoftPAL | `AriaSSoftPAL.framework` |
 | CMVS / CVNS | `AriaSCMVS.framework` |
 | NScripter / ONScripter | `AriaSONS.framework` |
+| Leaf (WHITE ALBUM 2) | `AriaSLeaf.framework` |
 | Multi-Engine 2D Unified Core | `AriaSUnified.framework` |
 
 ---

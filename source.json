@@ -26,6 +26,16 @@
       ],
       "versions": [
         {
+          "version": "0.3.6",
+          "buildVersion": "39",
+          "date": "2026-12-20T01:50:00+08:00",
+          "localizedDescription": "• Added 3-tier Metal Image Enhancement (Native Catmull-Rom / FidelityFX CAS / Apple MetalFX Spatial Upscaling) with live hot-switching in Settings and in-game menu\n• Added Leaf (WHITE ALBUM 2) zero-GPL MIT runtime support (AriaSLeaf.framework) with native iOS audio initialization\n• Refined floating quick-action orb into a single cohesive surrounding arc for both 4- and 5-action layouts with localized action labels\n• Verified Ren'Py, CatSystem2, BGI/Ethornell, and WKWebView/TyranoScript playback",
+          "downloadURL": "https://github.com/AsahiYi/AriaS/releases/download/v0.3.6/AriaS-0.3.6-unsigned.ipa",
+          "size": 220292297,
+          "sha256": "cfebca698838f657745b3b87890568bbbdc321c184b1f54a22460604920e95c9",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.3.5",
           "buildVersion": "38",
           "date": "2026-12-19T16:20:00+08:00",
@@ -43,6 +53,17 @@
     }
   ],
   "news": [
+    {
+      "title": "AriaS v0.3.6 Public Release",
+      "identifier": "arias-release-0-3-6",
+      "caption": "3-tier MetalFX/CAS image enhancement, 10th zero-GPL engine (AriaSLeaf), and compact single-arc floating menu.",
+      "date": "2026-12-20T01:50:00+08:00",
+      "tintColor": "#9E82B3",
+      "imageURL": "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/hero-showcase.jpg",
+      "notify": true,
+      "url": "https://github.com/AsahiYi/AriaS/releases/tag/v0.3.6",
+      "appID": "com.lilasgal.app"
+    },
     {
       "title": "AriaS v0.3.5 Public Release",
       "identifier": "arias-release-0-3-5",

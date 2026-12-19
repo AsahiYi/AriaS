@@ -1,8 +1,44 @@
 import Metal
 import MetalKit
+#if canImport(MetalFX) && !targetEnvironment(simulator)
+import MetalFX
+#endif
 import QuartzCore
 import SwiftUI
 import UIKit
+
+/// User-selectable Metal frame enhancement / upscaling modes for Mode B visual novel rendering.
+enum MetalUpscaleMode: String, CaseIterable, Identifiable {
+    static let preferenceKey = "lilas.player.upscaleMode"
+
+    case native = "native"
+    case cas = "cas"
+    case metalFX = "metalfx"
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .native:
+            return "原生"
+        case .cas:
+            return "清透锐化"
+        case .metalFX:
+            return "硬件超分"
+        }
+    }
+
+    var detailHint: String {
+        switch self {
+        case .native:
+            return "Catmull-Rom 视网膜缩放，忠实还原原画。"
+        case .cas:
+            return "FidelityFX CAS 自适应锐化，文字立绘更清晰且无白边。"
+        case .metalFX:
+            return "Apple MetalFX GPU 空间超分，低分画面放大更顺滑（不支持时自动回退锐化）。"
+        }
+    }
+}
 
 /// Mode A host view: a `UIView` backed directly by `CAMetalLayer`.
 /// Metal layer host reserved for direct GPU-surface engine plugins.
@@ -47,15 +83,19 @@ struct NativeMetalHostView: UIViewRepresentable {
     }
 }
 
-/// Mode B host view: Metal renderer uploading RGBA8 / BGRA8 CPU frames into a single reused
-/// GPU texture with adaptive idle frame-rate pacing (60Hz active -> 15Hz static dialogue to
-/// minimize battery & thermal load) and exact aspect-fit / aspect-fill touch coordinate mapping.
+/// Mode B host view: Metal renderer uploading RGBA8 / BGRA8 CPU frames into a 3-slot reused
+/// GPU texture ring with adaptive idle frame-rate pacing (60Hz active -> 15Hz static dialogue),
+/// optional FidelityFX CAS sharpening and Apple MetalFX Spatial upscaling, and exact aspect-fit /
+/// aspect-fill touch coordinate mapping.
 final class MetalFrameRenderer: NSObject, MTKViewDelegate {
     private let device: MTLDevice
     private let commandQueue: MTLCommandQueue
     private weak var hostView: MTKView?
     private var pipelineState: MTLRenderPipelineState?
+    private var casPipelineState: MTLRenderPipelineState?
+    private var linearPipelineState: MTLRenderPipelineState?
     private(set) var lastPipelineError: String?
+    private(set) var activeUpscaleSummary: String = "Catmull-Rom"
     private static let ringCapacity = 3
     private var textureRing: [MTLTexture?] = [nil, nil, nil]
     private var ringWriteIndex: Int = 0
@@ -67,7 +107,31 @@ final class MetalFrameRenderer: NSObject, MTKViewDelegate {
     private var unchangedStreak: Int = 0
     private var pendingStreak: Int = 0
 
-    var aspectFill: Bool = false
+    #if canImport(MetalFX) && !targetEnvironment(simulator)
+    private var spatialScaler: MTLFXSpatialScaler?
+    private var metalFXOutputTexture: MTLTexture?
+    private var metalFXCacheKey: (Int, Int, Int, Int, MTLPixelFormat)?
+    #endif
+
+    var aspectFill: Bool = false {
+        didSet {
+            if oldValue != aspectFill {
+                wakeHighRefreshRate()
+            }
+        }
+    }
+
+    var upscaleMode: MetalUpscaleMode = .native {
+        didSet {
+            if oldValue != upscaleMode {
+                if upscaleMode != .metalFX {
+                    releaseMetalFXCache()
+                }
+                wakeHighRefreshRate()
+            }
+        }
+    }
+
     private(set) var sourceSize: CGSize = .zero
     var onFrameTick: ((MetalFrameRenderer) -> FramePollOutcome)?
     var onDrawableResize: ((CGSize, CGFloat) -> Void)?
@@ -98,13 +162,21 @@ final class MetalFrameRenderer: NSObject, MTKViewDelegate {
         buildPipeline(for: mtkView)
     }
 
-    /// Immediately restores 60Hz rendering on user touch or menu dismissal for zero input lag.
+    /// Immediately restores 60Hz rendering on user touch, filter change, or menu dismissal.
     func wakeHighRefreshRate() {
         unchangedStreak = 0
         pendingStreak = 0
         if let view = hostView, view.preferredFramesPerSecond != 60 {
             view.preferredFramesPerSecond = 60
         }
+    }
+
+    private func releaseMetalFXCache() {
+        #if canImport(MetalFX) && !targetEnvironment(simulator)
+        spatialScaler = nil
+        metalFXOutputTexture = nil
+        metalFXCacheKey = nil
+        #endif
     }
 
     private func buildPipeline(for view: MTKView) {
@@ -137,7 +209,112 @@ final class MetalFrameRenderer: NSObject, MTKViewDelegate {
             lastPipelineError = msg
             LaunchDiagnostics.log("[Metal] pipeline FAILED: \(msg)")
         }
+
+        if let casFrag = library.makeFunction(name: "lilas_quad_fragment_cas") {
+            let casDesc = MTLRenderPipelineDescriptor()
+            casDesc.vertexFunction = vert
+            casDesc.fragmentFunction = casFrag
+            casDesc.colorAttachments[0].pixelFormat = view.colorPixelFormat
+            casPipelineState = try? device.makeRenderPipelineState(descriptor: casDesc)
+        }
+
+        if let linearFrag = library.makeFunction(name: "lilas_quad_fragment_linear") {
+            let linDesc = MTLRenderPipelineDescriptor()
+            linDesc.vertexFunction = vert
+            linDesc.fragmentFunction = linearFrag
+            linDesc.colorAttachments[0].pixelFormat = view.colorPixelFormat
+            linearPipelineState = try? device.makeRenderPipelineState(descriptor: linDesc)
+        }
     }
+
+    #if canImport(MetalFX) && !targetEnvironment(simulator)
+    private func prepareMetalFXOutput(
+        for sourceTexture: MTLTexture,
+        drawableSize: CGSize
+    ) -> (MTLFXSpatialScaler, MTLTexture)? {
+        guard MTLFXSpatialScalerDescriptor.supportsDevice(device) else {
+            return nil
+        }
+
+        let inW = sourceTexture.width
+        let inH = sourceTexture.height
+        guard inW > 0, inH > 0, drawableSize.width > 0, drawableSize.height > 0 else {
+            return nil
+        }
+
+        let srcAspect = Double(inW) / Double(inH)
+        let dstAspect = Double(drawableSize.width) / Double(drawableSize.height)
+        let rawTargetW: Double
+        let rawTargetH: Double
+        if aspectFill {
+            if srcAspect > dstAspect {
+                rawTargetH = Double(drawableSize.height)
+                rawTargetW = rawTargetH * srcAspect
+            } else {
+                rawTargetW = Double(drawableSize.width)
+                rawTargetH = rawTargetW / srcAspect
+            }
+        } else {
+            if srcAspect > dstAspect {
+                rawTargetW = Double(drawableSize.width)
+                rawTargetH = rawTargetW / srcAspect
+            } else {
+                rawTargetH = Double(drawableSize.height)
+                rawTargetW = rawTargetH * srcAspect
+            }
+        }
+
+        // MetalFX Spatial requires output >= input and practical <= 4x / 4096px bounds.
+        let maxW = min(4096, inW * 4)
+        let maxH = min(4096, inH * 4)
+        let outW = min(maxW, max(inW, Int(rawTargetW.rounded())))
+        let outH = min(maxH, max(inH, Int(rawTargetH.rounded())))
+
+        guard outW > inW || outH > inH else {
+            return nil
+        }
+
+        let fmt = sourceTexture.pixelFormat
+        if let key = metalFXCacheKey,
+           key.0 == inW, key.1 == inH, key.2 == outW, key.3 == outH, key.4 == fmt,
+           let scaler = spatialScaler,
+           let outTex = metalFXOutputTexture {
+            return (scaler, outTex)
+        }
+
+        let desc = MTLFXSpatialScalerDescriptor()
+        desc.inputWidth = inW
+        desc.inputHeight = inH
+        desc.outputWidth = outW
+        desc.outputHeight = outH
+        desc.colorTextureFormat = fmt
+        desc.outputTextureFormat = .bgra8Unorm
+        desc.colorProcessingMode = .perceptual
+
+        guard let scaler = desc.makeSpatialScaler(device: device) else {
+            releaseMetalFXCache()
+            return nil
+        }
+
+        let texDesc = MTLTextureDescriptor.texture2DDescriptor(
+            pixelFormat: .bgra8Unorm,
+            width: outW,
+            height: outH,
+            mipmapped: false
+        )
+        texDesc.storageMode = .private
+        texDesc.usage = [.shaderRead, .renderTarget, .shaderWrite]
+        guard let outTex = device.makeTexture(descriptor: texDesc) else {
+            releaseMetalFXCache()
+            return nil
+        }
+
+        spatialScaler = scaler
+        metalFXOutputTexture = outTex
+        metalFXCacheKey = (inW, inH, outW, outH, fmt)
+        return (scaler, outTex)
+    }
+    #endif
 
     func uploadFrame(
         pixels: UnsafeRawPointer,
@@ -153,6 +330,7 @@ final class MetalFrameRenderer: NSObject, MTKViewDelegate {
         if Int(sourceSize.width) != width || Int(sourceSize.height) != height || texturePixelFormat != desiredFormat {
             textureRing = [nil, nil, nil]
             currentTexture = nil
+            releaseMetalFXCache()
             texturePixelFormat = desiredFormat
             sourceSize = CGSize(width: width, height: height)
         }
@@ -262,13 +440,61 @@ final class MetalFrameRenderer: NSObject, MTKViewDelegate {
 
         guard let drawable = view.currentDrawable,
               let renderPass = view.currentRenderPassDescriptor,
-              let cmdBuf = commandQueue.makeCommandBuffer(),
-              let encoder = cmdBuf.makeRenderCommandEncoder(descriptor: renderPass) else {
+              let cmdBuf = commandQueue.makeCommandBuffer() else {
             inFlightSemaphore.signal()
             return
         }
 
-        if let pipeline = pipelineState, let tex = currentTexture, sourceSize.width > 0, sourceSize.height > 0 {
+        var presentTexture = currentTexture
+        var activePipeline = pipelineState
+
+        if let tex = currentTexture, sourceSize.width > 0, sourceSize.height > 0 {
+            switch upscaleMode {
+            case .native:
+                activePipeline = pipelineState
+                activeUpscaleSummary = "Catmull-Rom"
+            case .cas:
+                if let cas = casPipelineState {
+                    activePipeline = cas
+                    activeUpscaleSummary = "FidelityFX CAS"
+                } else {
+                    activePipeline = pipelineState
+                    activeUpscaleSummary = "Catmull-Rom"
+                }
+            case .metalFX:
+                var usedMetalFX = false
+                #if canImport(MetalFX) && !targetEnvironment(simulator)
+                if let (scaler, outTex) = prepareMetalFXOutput(for: tex, drawableSize: view.drawableSize),
+                   let lin = linearPipelineState {
+                    scaler.colorTexture = tex
+                    scaler.inputContentWidth = tex.width
+                    scaler.inputContentHeight = tex.height
+                    scaler.outputTexture = outTex
+                    scaler.encode(commandBuffer: cmdBuf)
+                    presentTexture = outTex
+                    activePipeline = lin
+                    activeUpscaleSummary = "MetalFX (\(tex.width)x\(tex.height) -> \(outTex.width)x\(outTex.height))"
+                    usedMetalFX = true
+                }
+                #endif
+                if !usedMetalFX {
+                    if let cas = casPipelineState {
+                        activePipeline = cas
+                        activeUpscaleSummary = "FidelityFX CAS (Fallback)"
+                    } else {
+                        activePipeline = pipelineState
+                        activeUpscaleSummary = "Catmull-Rom"
+                    }
+                }
+            }
+        }
+
+        guard let encoder = cmdBuf.makeRenderCommandEncoder(descriptor: renderPass) else {
+            inFlightSemaphore.signal()
+            return
+        }
+
+        if let pipeline = activePipeline, let tex = presentTexture, sourceSize.width > 0, sourceSize.height > 0 {
             let viewW = max(1.0, Float(view.drawableSize.width))
             let viewH = max(1.0, Float(view.drawableSize.height))
             let srcAspect = Float(sourceSize.width / sourceSize.height)
@@ -309,6 +535,7 @@ final class MetalFrameRenderer: NSObject, MTKViewDelegate {
 
 struct MetalFrameCanvasView: UIViewRepresentable {
     var aspectFill: Bool = false
+    var upscaleMode: MetalUpscaleMode = .native
     var onRendererReady: ((MetalFrameRenderer, CGSize, CGFloat) -> Void)?
     var onFrameTick: ((MetalFrameRenderer) -> FramePollOutcome)?
     var onDrawableResize: ((CGSize, CGFloat) -> Void)?
@@ -323,6 +550,7 @@ struct MetalFrameCanvasView: UIViewRepresentable {
         view.contentScaleFactor = UIScreen.main.scale
         if let renderer = MetalFrameRenderer(mtkView: view) {
             renderer.aspectFill = aspectFill
+            renderer.upscaleMode = upscaleMode
             renderer.onFrameTick = onFrameTick
             renderer.onDrawableResize = onDrawableResize
             context.coordinator.renderer = renderer
@@ -346,6 +574,7 @@ struct MetalFrameCanvasView: UIViewRepresentable {
             uiView.contentScaleFactor = scale
         }
         context.coordinator.renderer?.aspectFill = aspectFill
+        context.coordinator.renderer?.upscaleMode = upscaleMode
         context.coordinator.renderer?.onFrameTick = onFrameTick
         context.coordinator.renderer?.onDrawableResize = onDrawableResize
     }

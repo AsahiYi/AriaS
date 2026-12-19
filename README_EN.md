@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
   </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
+    <img src="https://img.shields.io/badge/Release-v0.3.6-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.6">
   </a>
   <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-463956?style=flat-square" alt="iOS 17.0+">
   <img src="https://img.shields.io/badge/SwiftUI%20%2B%20Metal-Native-7C699A?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI + Metal">
@@ -80,7 +80,7 @@
 | Feature | Details |
 | :--- | :--- |
 | **Album-Inspired Library & Liquid Glass UI** | Interactive CD-disc shelf, adaptive Light / Dark / System themes, 3-state app icons (including tinted glass), Metal-rendered brand intro, and hand-drawn lilac loading stage |
-| **Adaptive Metal Frame Pipeline** | 3-slot `MTLTexture` ring buffer with 9-tap Catmull-Rom Retina scaling; automatically throttles from `60Hz` to `15Hz` during static dialogue to stay cool and power-efficient |
+| **Adaptive Metal Pipeline & Image Enhancement** | 3-slot `MTLTexture` ring buffer with live-switchable 3-tier enhancement (**Native Catmull-Rom / FidelityFX CAS Sharpening / Apple MetalFX Spatial Upscaling**); automatically throttles from `60Hz` to `15Hz` during static dialogue to stay cool and power-efficient |
 | **Zero-Dependency Rust Core (`lilas-core`)** | Fast bounded I/O scanner recognizing 25+ visual novel & 2D engine layouts, recommending legacy encodings (`UTF-8` / `GBK` / `Big5` / `Shift-JIS`), and guarding atomic save snapshots |
 | **Fluid Touch & Gamepad Controls** | Draggable translucent floating menu orb, 1/2/3-finger fullscreen gestures, and native Bluetooth controller support (Xbox / DualSense / Switch Pro) |
 | **Smart Cover Lookup & Candidate Picker** | Silent background cover matching on import, plus dual-source **VNDB + Bangumi** popularity-ranked candidate preview and photo library selection in Game Details |
@@ -117,6 +117,7 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 | SoftPAL | `AriaSSoftPAL.framework` |
 | CMVS / CVNS | `AriaSCMVS.framework` |
 | NScripter / ONScripter | `AriaSONS.framework` |
+| Leaf (WHITE ALBUM 2) | `AriaSLeaf.framework` |
 | Multi-Engine 2D Unified Core | `AriaSUnified.framework` |
 
 ---

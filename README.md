@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
   </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
+    <img src="https://img.shields.io/badge/Release-v0.3.6-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.6">
   </a>
   <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-463956?style=flat-square" alt="iOS 17.0+">
   <img src="https://img.shields.io/badge/SwiftUI%20%2B%20Metal-Native-7C699A?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI + Metal">
@@ -80,7 +80,7 @@
 | 特性 | 说明 |
 | :--- | :--- |
 | **唱片书架与液态玻璃美学** | 专辑光盘式封面浏览、浅色 / 深色 / 跟随系统双境主题、三态自适应应用图标（含液态纯色玻璃）、Metal 渲染开屏与紫丁香手绘加载舞台 |
-| **原生 Metal 渲染与节能管线** | 三槽 `MTLTexture` 环形缓冲 + 9-tap Catmull-Rom 视网膜级清晰采样；静态阅读自动从 `60Hz` 降频至 `15Hz` 节能控温，轻触瞬间回升零延迟 |
+| **原生 Metal 渲染、画质增强与节能管线** | 三槽 `MTLTexture` 环形缓冲，内置三档即时热切换画质增强（**原生 Catmull-Rom / 清透锐化 FidelityFX CAS / 硬件超分 Apple MetalFX**）；静态阅读自动从 `60Hz` 降频至 `15Hz` 节能控温，轻触瞬间回升零延迟 |
 | **零依赖 Rust 核心 (`lilas-core`)** | 毫秒级有界 I/O 扫描 25+ 种视觉小说与 2D 引擎目录结构、自动推荐文字编码（UTF-8 / GBK / Big5 / Shift-JIS）并提供防越界原子存档快照 |
 | **顺手的触控与手柄交互** | 支持可自由拖拽的半透明悬浮球、全屏单/双/三指手势以及蓝牙手柄（Xbox / DualSense / Switch Pro）即连即用 |
 | **智能封面匹配与候选预览** | 导入时自动静默匹配封面，详情页支持并发检索 **VNDB + Bangumi** 并按热度重排、人工预览点选或相册自选 |
@@ -117,6 +117,7 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 | SoftPAL | `AriaSSoftPAL.framework` |
 | CMVS / CVNS | `AriaSCMVS.framework` |
 | NScripter / ONScripter | `AriaSONS.framework` |
+| Leaf (WHITE ALBUM 2) | `AriaSLeaf.framework` |
 | Multi-Engine 2D Unified Core | `AriaSUnified.framework` |
 
 ---
