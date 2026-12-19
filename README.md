@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/icon-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/icon-light.webp">
-  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="120" style="border-radius: 26px;">
+  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="96">
 </picture>
 
 # AriaS
@@ -14,6 +14,9 @@
 **简体中文** · [English](README_EN.md) · [日本語](README_JA.md)
 
 <p>
+  <a href="https://arias.yililas.com">
+    <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
+  </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
     <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
   </a>
@@ -23,13 +26,10 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-C9B5D6?style=flat-square" alt="MIT License">
   </a>
-  <a href="https://arias.yililas.com">
-    <img src="https://img.shields.io/badge/Website-arias.yililas.com-9E82B3?style=flat-square&logo=safari&logoColor=white" alt="Website">
-  </a>
 </p>
 
 <p>
-  <a href="https://arias.yililas.com">官方网站</a> ·
+  <strong>🌐 官方网站：<a href="https://arias.yililas.com">https://arias.yililas.com</a></strong> ·
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">下载最新版 IPA</a> ·
   <a href="https://arias.yililas.com/privacy">隐私政策</a> ·
   <a href="https://arias.yililas.com/support">技术支持 &amp; FAQ</a>
@@ -37,7 +37,7 @@
 
 <br>
 
-<img src="https://arias.yililas.com/assets/vn-scene-ame.webp" alt="AriaS Showcase" width="820">
+<img src="docs/screenshots/hero-showcase.jpg" alt="AriaS Showcase" width="100%">
 
 </div>
 
@@ -49,11 +49,37 @@
 
 ---
 
+## 实机预览
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/home-light.jpg" alt="浅色唱片首页" width="260">
+      <br><sub><b>浅色唱片首页</b> · 专辑光盘书架与文件导入</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings-dark.jpg" alt="深色设置面板" width="260">
+      <br><sub><b>深色设置面板</b> · 外观主题、三语即时切换与悬浮球配置</sub>
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<img src="docs/screenshots/gameplay-cmvs.jpg" alt="横屏实机游玩画面" width="760">
+<br><sub><b>横屏实机游玩</b> · 原生 Metal 高清视网膜渲染与半透明悬浮球菜单</sub>
+
+</div>
+
+---
+
 ## 核心特性
 
 | 特性 | 说明 |
 | :--- | :--- |
-| **唱片书架与液态玻璃美学** | 专辑光盘式封面浏览、浅色 / 深色 / 跟随系统双境主题、三态自适应应用图标（含液态纯色玻璃）、Metal 渲染开屏与手绘紫丁香加载舞台 |
+| **唱片书架与液态玻璃美学** | 专辑光盘式封面浏览、浅色 / 深色 / 跟随系统双境主题、三态自适应应用图标（含液态纯色玻璃）、Metal 渲染开屏与紫丁香手绘加载舞台 |
 | **原生 Metal 渲染与节能管线** | 三槽 `MTLTexture` 环形缓冲 + 9-tap Catmull-Rom 视网膜级清晰采样；静态阅读自动从 `60Hz` 降频至 `15Hz` 节能控温，轻触瞬间回升零延迟 |
 | **零依赖 Rust 核心 (`lilas-core`)** | 毫秒级有界 I/O 扫描 25+ 种视觉小说与 2D 引擎目录结构、自动推荐文字编码（UTF-8 / GBK / Big5 / Shift-JIS）并提供防越界原子存档快照 |
 | **顺手的触控与手柄交互** | 支持可自由拖拽的半透明悬浮球、全屏单/双/三指手势以及蓝牙手柄（Xbox / DualSense / Switch Pro）即连即用 |
@@ -64,13 +90,12 @@
 
 ## 获取与安装（iOS / iPadOS 17.0+，免越狱 · 无需 JIT）
 
-### 方式一：直接下载 IPA 安装
-1. 前往 [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) 下载最新的 `AriaS-<version>-unsigned.ipa`（附 `.sha256` 完整性校验值）。
-2. 使用 **SideStore**、**AltStore**、**LiveContainer** 或自签工具安装至 iPhone / iPad。
-3. 将您**合法拥有**的 PC 视觉小说目录或 ZIP 压缩包放入系统「文件」App 的 `AriaS` 目录，打开软件即可自动识别并生成光盘封面。
-
-### 方式二：添加 SideStore / AltStore 软件源（自动追更）
-在 SideStore / AltStore 的「Sources（软件源）」中添加以下源地址：
+- **产品官网与文档**：[https://arias.yililas.com](https://arias.yililas.com)
+- **方式一 · 直接下载 IPA 安装**：
+  1. 前往 [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) 下载最新的 `AriaS-<version>-unsigned.ipa`（附 `.sha256` 校验值）。
+  2. 使用 **SideStore**、**AltStore**、**LiveContainer** 或自签工具安装至 iPhone / iPad。
+  3. 将您**合法拥有**的 PC 视觉小说目录或 ZIP 压缩包放入系统「文件」App 的 `AriaS` 目录，打开软件即可自动识别并生成光盘封面。
+- **方式二 · 添加 SideStore / AltStore 软件源（自动追更）**：
 
 ```text
 https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
@@ -100,6 +125,7 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 
 ```text
 AriaS/
+├── docs/screenshots/                # 实机界面截图与宣传图
 ├── ios/
 │   ├── project.yml                  # XcodeGen 工程清单（iOS 17.0+）
 │   └── AriaS/
@@ -129,13 +155,10 @@ AriaS/
 - Rust 工具链（`rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim`）
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen)（`brew install xcodegen`）
 
-### 运行 Rust 核心单元测试
 ```bash
+# 运行 Rust 核心单元测试
 cargo test --manifest-path rust/Cargo.toml
-```
 
-### 编译模拟器 App 或真机无签名 IPA
-```bash
 # 构建 iOS 模拟器 Debug .app
 ./scripts/build_ipa_macos.sh simulator
 
@@ -162,7 +185,7 @@ AriaS 仅为纯本地多媒体与脚本运行容器，**不包含、不链接、
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/lilas-logo-dark.webp">
     <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/lilas-logo-light.webp">
-    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="150">
+    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="116">
   </picture>
-  <p><sub>Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
+  <p><sub><a href="https://arias.yililas.com">arias.yililas.com</a> · Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
 </div>

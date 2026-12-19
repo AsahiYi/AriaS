@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/icon-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/icon-light.webp">
-  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="120" style="border-radius: 26px;">
+  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="96">
 </picture>
 
 # AriaS
@@ -14,6 +14,9 @@
 [简体中文](README.md) · **English** · [日本語](README_JA.md)
 
 <p>
+  <a href="https://arias.yililas.com">
+    <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
+  </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
     <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
   </a>
@@ -23,13 +26,10 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-C9B5D6?style=flat-square" alt="MIT License">
   </a>
-  <a href="https://arias.yililas.com">
-    <img src="https://img.shields.io/badge/Website-arias.yililas.com-9E82B3?style=flat-square&logo=safari&logoColor=white" alt="Website">
-  </a>
 </p>
 
 <p>
-  <a href="https://arias.yililas.com">Official Website</a> ·
+  <strong>🌐 Official Website: <a href="https://arias.yililas.com">https://arias.yililas.com</a></strong> ·
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">Download Latest IPA</a> ·
   <a href="https://arias.yililas.com/privacy">Privacy Policy</a> ·
   <a href="https://arias.yililas.com/support">Support &amp; FAQ</a>
@@ -37,7 +37,7 @@
 
 <br>
 
-<img src="https://arias.yililas.com/assets/vn-scene-ame.webp" alt="AriaS Showcase" width="820">
+<img src="docs/screenshots/hero-showcase.jpg" alt="AriaS Showcase" width="100%">
 
 </div>
 
@@ -46,6 +46,32 @@
 > [!NOTE]
 > **Repository Scope**: This repository publishes **only the clean-room iOS host shell of AriaS** — the SwiftUI interface, Metal frame renderer, archive importer, opt-in cover metadata search, and zero-dependency Rust core (`lilas-core`).  
 > **No third-party game engine source code, prebuilt engine frameworks, or copyrighted game assets are included or hosted in this repository.** Native runtime plugins are decoupled and dynamically discovered at runtime as `AriaS*.framework` bundles via the clean C ABI (`arias_engine_abi.h`).
+
+---
+
+## Screenshots
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/home-light.jpg" alt="Light Mode Album Home" width="260">
+      <br><sub><b>Light Mode Album Home</b> · Disc shelf &amp; Files import</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings-dark.jpg" alt="Dark Mode Settings" width="260">
+      <br><sub><b>Dark Mode Settings</b> · Themes, instant trilingual UI &amp; floating orb</sub>
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<img src="docs/screenshots/gameplay-cmvs.jpg" alt="Landscape Gameplay" width="760">
+<br><sub><b>Landscape Gameplay</b> · Native Retina Metal canvas with translucent floating menu orb</sub>
+
+</div>
 
 ---
 
@@ -64,13 +90,12 @@
 
 ## Installation (iOS / iPadOS 17.0+, No Jailbreak · No JIT)
 
-### Option 1: Direct IPA Download
-1. Download the latest `AriaS-<version>-unsigned.ipa` (with `.sha256` checksum) from [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest).
-2. Install onto your iPhone or iPad using **SideStore**, **AltStore**, **LiveContainer**, or your preferred signing tool.
-3. Place your **legally owned** visual novel folder or ZIP archive into the `AriaS` directory in the iOS Files app to automatically detect and catalog it.
-
-### Option 2: SideStore / AltStore Source
-Add the following source URL in SideStore or AltStore to receive updates automatically:
+- **Official Website**: [https://arias.yililas.com](https://arias.yililas.com)
+- **Option 1 · Direct IPA Download**:
+  1. Download the latest `AriaS-<version>-unsigned.ipa` (with `.sha256` checksum) from [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest).
+  2. Install onto your iPhone or iPad using **SideStore**, **AltStore**, **LiveContainer**, or your preferred signing tool.
+  3. Place your **legally owned** visual novel folder or ZIP archive into the `AriaS` directory in the iOS Files app to automatically detect and catalog it.
+- **Option 2 · SideStore / AltStore Source**:
 
 ```text
 https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
@@ -96,65 +121,29 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 
 ---
 
-## Repository Structure
-
-```text
-AriaS/
-├── ios/
-│   ├── project.yml                  # XcodeGen specification (iOS 17.0+)
-│   └── AriaS/
-│       ├── App/                     # App entry point, orientation & window lifecycle
-│       ├── Bridge/                  # Swift <-> Rust C FFI bridge
-│       ├── Engine/                  # EngineRegistry, AriaSEngineSession, arias_engine_abi.h
-│       ├── Models/                  # GameItem, encoding & render mode models
-│       ├── Player/                  # Metal canvas, shaders, touch overlay, floating orb, gamepad
-│       ├── Resources/               # Brand intro assets & PrivacyInfo.xcprivacy
-│       ├── Services/                # Library store, ZIP64 extractor, diagnostics, cover lookup
-│       └── UI/                      # Album home, library, settings, localization, design system
-├── rust/
-│   ├── Cargo.toml
-│   └── lilas-core/                  # Engine detector, save backup guard, C ABI v1
-├── scripts/
-│   ├── build_rust_ios.sh            # Build LilaSCore.xcframework (device / simulator / both)
-│   └── build_ipa_macos.sh           # Generate Xcode project & build unsigned IPA / Simulator .app
-└── source.json                      # SideStore / AltStore source feed
-```
-
----
-
 ## Building from Source (macOS)
 
-### Prerequisites
-- macOS with Xcode 16+ (iOS 17.0+ SDK)
-- Rust toolchain (`rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim`)
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+- macOS with Xcode 16+ (iOS 17.0+ SDK), Rust toolchain (`aarch64-apple-ios` / `x86_64-apple-ios` / `aarch64-apple-ios-sim`), and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 
-### Run Rust Unit Tests
 ```bash
+# Run Rust unit tests
 cargo test --manifest-path rust/Cargo.toml
-```
 
-### Build iOS Simulator App or Unsigned Device IPA
-```bash
-# iOS Simulator Debug .app
+# Build iOS Simulator Debug .app
 ./scripts/build_ipa_macos.sh simulator
 
-# iOS Device Release unsigned IPA (outputs to out/AriaS-<version>-unsigned.ipa)
+# Build iOS Device Release unsigned IPA (outputs to out/AriaS-<version>-unsigned.ipa)
 ./scripts/build_ipa_macos.sh device
 ```
 
-> If you have locally built `AriaS*.framework` bundles, place them in `ios/Vendor/Frameworks/` (device `arm64`) or `ios/Vendor/SimFrameworks/` (simulator) before running `build_ipa_macos.sh`; they will be embedded and ad-hoc signed automatically.  
-> For App Store compliant builds, pass `SWIFT_ACTIVE_COMPILATION_CONDITIONS=APP_STORE` to `xcodebuild`.
+> Place locally built `AriaS*.framework` bundles into `ios/Vendor/Frameworks/` (device `arm64`) or `ios/Vendor/SimFrameworks/` (simulator) before running `build_ipa_macos.sh`. For App Store builds, pass `SWIFT_ACTIVE_COMPILATION_CONDITIONS=APP_STORE` to `xcodebuild`.
 
 ---
 
-## Legal & Disclaimer
+## Legal & License
 
-AriaS does **not** include, link to, or distribute any copyrighted game data. Users are solely responsible for supplying legally owned personal copies of their visual novels.
-
-## License
-
-The source code in this repository is licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+AriaS does **not** include, link to, or distribute any copyrighted game data. Users are solely responsible for supplying legally owned personal copies of their visual novels.  
+Source code is licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
 
 <br>
 
@@ -162,7 +151,7 @@ The source code in this repository is licensed under the [MIT License](LICENSE).
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/lilas-logo-dark.webp">
     <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/lilas-logo-light.webp">
-    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="150">
+    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="116">
   </picture>
-  <p><sub>Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
+  <p><sub><a href="https://arias.yililas.com">arias.yililas.com</a> · Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
 </div>

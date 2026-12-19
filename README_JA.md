@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/icon-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/icon-light.webp">
-  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="120" style="border-radius: 26px;">
+  <img alt="AriaS Icon" src="https://arias.yililas.com/assets/icon-light.webp" width="96">
 </picture>
 
 # AriaS
@@ -14,6 +14,9 @@
 [简体中文](README.md) · [English](README_EN.md) · **日本語**
 
 <p>
+  <a href="https://arias.yililas.com">
+    <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
+  </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
     <img src="https://img.shields.io/badge/Release-v0.3.5-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.5">
   </a>
@@ -23,13 +26,10 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-C9B5D6?style=flat-square" alt="MIT License">
   </a>
-  <a href="https://arias.yililas.com">
-    <img src="https://img.shields.io/badge/Website-arias.yililas.com-9E82B3?style=flat-square&logo=safari&logoColor=white" alt="Website">
-  </a>
 </p>
 
 <p>
-  <a href="https://arias.yililas.com">公式サイト</a> ·
+  <strong>🌐 公式サイト：<a href="https://arias.yililas.com">https://arias.yililas.com</a></strong> ·
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">最新 IPA ダウンロード</a> ·
   <a href="https://arias.yililas.com/privacy">プライバシーポリシー</a> ·
   <a href="https://arias.yililas.com/support">サポート &amp; FAQ</a>
@@ -37,7 +37,7 @@
 
 <br>
 
-<img src="https://arias.yililas.com/assets/vn-scene-ame.webp" alt="AriaS Showcase" width="820">
+<img src="docs/screenshots/hero-showcase.jpg" alt="AriaS Showcase" width="100%">
 
 </div>
 
@@ -49,11 +49,37 @@
 
 ---
 
+## スクリーンショット
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/home-light.jpg" alt="ライトモード・ディスクホーム" width="260">
+      <br><sub><b>ライトモード・ディスクホーム</b> · CD 書棚とファイル取込</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings-dark.jpg" alt="ダークモード・設定画面" width="260">
+      <br><sub><b>ダークモード・設定画面</b> · 外観・3 言語即時切替・フローティング操作</sub>
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<img src="docs/screenshots/gameplay-cmvs.jpg" alt="横画面ゲームプレイ" width="760">
+<br><sub><b>横画面プレイ実機</b> · Metal Retina 描画と半透明フローティングメニュー</sub>
+
+</div>
+
+---
+
 ## 主な特徴
 
 | 機能 | 概要 |
 | :--- | :--- |
-| **ディスク書棚 & Liquid Glass デザイン** | CD ディスク風カバーブラウザ、ライト / ダーク / システム連動テーマ、3 状態アプリアイコン、Metal 描画の起動演出とライラック読込画面 |
+| **ディスク書棚 & Liquid Glass デザイン** | CD ディスク風カバーブラウザ、ライト / ダーク / システム連動テーマ、3 状態アプリアイコン、Metal 起動演出とライラック読込画面 |
 | **省電力 Metal レンダリングパイプライン** | 3 スロット `MTLTexture` リング + 9-tap Catmull-Rom 高精細スケーリング。静止画面では `60Hz` から `15Hz` へ自動省電力化し、操作時に即復帰 |
 | **外部依存ゼロの Rust コア (`lilas-core`)** | 25 種類以上のノベルゲーム構成を高速判定し、文字コード（UTF-8 / Shift-JIS / GBK / Big5）の自動推奨と安全なセーブスナップショット保護を提供 |
 | **快適なタッチ操作 & コントローラー対応** | 自由配置できる半透明フローティングメニュー、1〜3 本指ジェスチャー、Bluetooth ゲームパッド（Xbox / DualSense / Switch Pro）に対応 |
@@ -64,13 +90,9 @@
 
 ## インストール方法（iOS / iPadOS 17.0+・脱獄不要・JIT 不要）
 
-### 方法 1：IPA を直接ダウンロード
-1. [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) から最新の `AriaS-<version>-unsigned.ipa`（および `.sha256`）を取得します。
-2. **SideStore**・**AltStore**・**LiveContainer** などの署名ツールで iPhone / iPad にインストールします。
-3. **正規に所有している**ゲームのフォルダまたは ZIP を「ファイル」アプリの `AriaS` フォルダへ配置すると自動で認識されます。
-
-### 方法 2：SideStore / AltStore ソース登録
-SideStore / AltStore の「Sources」に以下の URL を追加すると、今後のアップデートを自動取得できます：
+- **公式サイト**：[https://arias.yililas.com](https://arias.yililas.com)
+- **方法 1 · IPA を直接ダウンロード**：[GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) から最新の `AriaS-<version>-unsigned.ipa` を取得し、SideStore / AltStore / LiveContainer 等でインストールします。
+- **方法 2 · SideStore / AltStore ソース登録**：
 
 ```text
 https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
@@ -79,8 +101,6 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 ---
 
 ## プラグインフレームワーク命名規約（`AriaS*.framework`）
-
-`EngineRegistry.swift` は `AriaS.app/Frameworks/` 内で [arias_engine_abi.h](ios/AriaS/Engine/arias_engine_abi.h) に準拠する動的フレームワークを自動検出します：
 
 | エンジン系統 | フレームワーク名 |
 | :--- | :--- |
@@ -98,19 +118,9 @@ https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
 
 ## ソースからのビルド（macOS）
 
-### 必要環境
-- macOS + Xcode 16 以降（iOS 17.0+ SDK）
-- Rust ツールチェイン（`rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim`）
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen)（`brew install xcodegen`）
-
 ```bash
-# Rust ユニットテスト実行
 cargo test --manifest-path rust/Cargo.toml
-
-# iOS シミュレータ Debug .app ビルド
 ./scripts/build_ipa_macos.sh simulator
-
-# iOS 実機 Release 未署名 IPA ビルド（out/AriaS-<version>-unsigned.ipa に出力）
 ./scripts/build_ipa_macos.sh device
 ```
 
@@ -118,9 +128,8 @@ cargo test --manifest-path rust/Cargo.toml
 
 ## 免責事項 & ライセンス
 
-AriaS はローカル実行環境のみを提供しており、著作権で保護されたゲーム本体・スクリプト・画像・音声を一切含みません。必ずご自身で正規購入したデータのみをご利用ください。
-
-本リポジトリのソースコードは [MIT License](LICENSE) の下で公開されています。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) をご覧ください。
+AriaS はローカル実行環境のみを提供しており、著作権で保護されたゲーム本体・スクリプト・画像・音声を一切含みません。必ずご自身で正規購入したデータのみをご利用ください。  
+ソースコードは [MIT License](LICENSE) で公開されています（詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
 
 <br>
 
@@ -128,7 +137,7 @@ AriaS はローカル実行環境のみを提供しており、著作権で保�
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://arias.yililas.com/assets/lilas-logo-dark.webp">
     <source media="(prefers-color-scheme: light)" srcset="https://arias.yililas.com/assets/lilas-logo-light.webp">
-    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="150">
+    <img alt="LilaS" src="https://arias.yililas.com/assets/lilas-logo-light.webp" width="116">
   </picture>
-  <p><sub>Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
+  <p><sub><a href="https://arias.yililas.com">arias.yililas.com</a> · Crafted by AsahiYi · © 2026 AriaS · LilaS</sub></p>
 </div>

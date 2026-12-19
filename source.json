@@ -3,7 +3,7 @@
   "subtitle": "Native multi-engine visual novel player for iOS",
   "description": "Official release feed for AriaS (by LilaS) — a native SwiftUI + Metal + Rust visual novel player for iOS 17.0+.",
   "iconURL": "https://arias.yililas.com/assets/apple-touch-icon.png",
-  "headerURL": "https://arias.yililas.com/assets/vn-scene-ame.webp",
+  "headerURL": "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/hero-showcase.jpg",
   "website": "https://arias.yililas.com",
   "tintColor": "#9E82B3",
   "featuredApps": [
@@ -20,7 +20,9 @@
       "tintColor": "#9E82B3",
       "category": "games",
       "screenshots": [
-        "https://arias.yililas.com/assets/vn-scene-ame.webp"
+        "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/home-light.jpg",
+        "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/settings-dark.jpg",
+        "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/gameplay-cmvs.jpg"
       ],
       "versions": [
         {
@@ -47,7 +49,7 @@
       "caption": "Dual-source cover preview, redesigned lilac loading stage, and full engine verification.",
       "date": "2026-12-19T16:20:00+08:00",
       "tintColor": "#9E82B3",
-      "imageURL": "https://arias.yililas.com/assets/vn-scene-ame.webp",
+      "imageURL": "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/hero-showcase.jpg",
       "notify": true,
       "url": "https://github.com/AsahiYi/AriaS/releases/tag/v0.3.5",
       "appID": "com.lilasgal.app"
