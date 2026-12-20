@@ -92,11 +92,13 @@
 
 - **公式サイト**：[https://arias.yililas.com](https://arias.yililas.com)
 - **方法 1 · IPA を直接ダウンロード**：[GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) から最新の `AriaS-<version>-unsigned.ipa` を取得し、SideStore / AltStore / LiveContainer 等でインストールします。
-- **方法 2 · SideStore / AltStore ソース登録**：
+- **方法 2 · SideStore / AltStore ソース登録（公式高速ミラー推奨）**：
 
 ```text
-https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
+https://arias.yililas.com/source.json
 ```
+
+> GitHub Raw バックアップ：`https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json`
 
 ---
 

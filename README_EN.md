@@ -95,11 +95,13 @@
   1. Download the latest `AriaS-<version>-unsigned.ipa` (with `.sha256` checksum) from [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest).
   2. Install onto your iPhone or iPad using **SideStore**, **AltStore**, **LiveContainer**, or your preferred signing tool.
   3. Place your **legally owned** visual novel folder or ZIP archive into the `AriaS` directory in the iOS Files app to automatically detect and catalog it.
-- **Option 2 · SideStore / AltStore Source**:
+- **Option 2 · SideStore / AltStore Source (Official CDN Feed)**:
 
 ```text
-https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
+https://arias.yililas.com/source.json
 ```
+
+> GitHub Raw mirror: `https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json`
 
 ---
 

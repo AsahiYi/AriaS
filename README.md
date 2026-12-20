@@ -95,11 +95,13 @@
   1. 前往 [GitHub Releases](https://github.com/AsahiYi/AriaS/releases/latest) 下载最新的 `AriaS-<version>-unsigned.ipa`（附 `.sha256` 校验值）。
   2. 使用 **SideStore**、**AltStore**、**LiveContainer** 或自签工具安装至 iPhone / iPad。
   3. 将您**合法拥有**的 PC 视觉小说目录或 ZIP 压缩包放入系统「文件」App 的 `AriaS` 目录，打开软件即可自动识别并生成光盘封面。
-- **方式二 · 添加 SideStore / AltStore 软件源（自动追更）**：
+- **方式二 · 添加 SideStore / AltStore 软件源（推荐官网加速源，自动追更）**：
 
 ```text
-https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json
+https://arias.yililas.com/source.json
 ```
+
+> 备用 GitHub 镜像源：`https://raw.githubusercontent.com/AsahiYi/AriaS/main/source.json`
 
 ---
 
