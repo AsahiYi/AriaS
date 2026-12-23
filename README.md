@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
   </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v0.3.6-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.6">
+    <img src="https://img.shields.io/badge/Release-v0.3.7-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.7">
   </a>
   <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-463956?style=flat-square" alt="iOS 17.0+">
   <img src="https://img.shields.io/badge/SwiftUI%20%2B%20Metal-Native-7C699A?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI + Metal">
@@ -84,6 +84,7 @@
 | **零依赖 Rust 核心 (`lilas-core`)** | 毫秒级有界 I/O 扫描 25+ 种视觉小说与 2D 引擎目录结构、自动推荐文字编码（UTF-8 / GBK / Big5 / Shift-JIS）并提供防越界原子存档快照 |
 | **顺手的触控与手柄交互** | 支持可自由拖拽的半透明悬浮球、全屏单/双/三指手势以及蓝牙手柄（Xbox / DualSense / Switch Pro）即连即用 |
 | **智能封面匹配与候选预览** | 导入时自动静默匹配封面，详情页支持并发检索 **VNDB + Bangumi** 并按热度重排、人工预览点选或相册自选 |
+| **兼容体检与 AI 修复提示词** | 一键扫描 PC 游戏目录结构、补丁冲突、文字编码与全 10 引擎 / WebView 诊断日志，提供安全一键修复并生成已自动脱敏的结构化 AI 适配修复提示词 |
 | **私密离线 · 三语即切** | 零账号、零广告、零埋点追踪，全部收藏与存档仅存设备本地；应用内免重启实时切换 **简体中文 / 日本語 / English** |
 
 ---

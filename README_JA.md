@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Website-arias.yililas.com-7C5BA6?style=flat-square&logo=safari&logoColor=white" alt="Website arias.yililas.com">
   </a>
   <a href="https://github.com/AsahiYi/AriaS/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v0.3.6-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.6">
+    <img src="https://img.shields.io/badge/Release-v0.3.7-9E82B3?style=flat-square&logo=apple&logoColor=white" alt="Release v0.3.7">
   </a>
   <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17.0%2B-463956?style=flat-square" alt="iOS 17.0+">
   <img src="https://img.shields.io/badge/SwiftUI%20%2B%20Metal-Native-7C699A?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI + Metal">
@@ -84,6 +84,7 @@
 | **外部依存ゼロの Rust コア (`lilas-core`)** | 25 種類以上のノベルゲーム構成を高速判定し、文字コード（UTF-8 / Shift-JIS / GBK / Big5）の自動推奨と安全なセーブスナップショット保護を提供 |
 | **快適なタッチ操作 & コントローラー対応** | 自由配置できる半透明フローティングメニュー、1〜3 本指ジェスチャー、Bluetooth ゲームパッド（Xbox / DualSense / Switch Pro）に対応 |
 | **高精度カバー検索 & 候補プレビュー** | 取込時の自動カバー取得に加え、詳細画面から **VNDB + Bangumi** を並列検索して候補一覧から選択可能 |
+| **互換診断 & AI 修復プロンプト** | PC 版フォルダ構成・パッチ競合・文字コードと全 10 エンジン／WebView 診断ログを自動点検し、安全なワンタップ修復と匿名化済み AI 修復プロンプトを生成 |
 | **完全オフライン設計・3 言語即時切替** | アカウント・広告・トラッキング一切なし。アプリ内から再起動不要で **日本語 / 简体中文 / English** を切り替え可能 |
 
 ---

@@ -26,6 +26,16 @@
       ],
       "versions": [
         {
+          "version": "0.3.7",
+          "buildVersion": "40",
+          "date": "2026-12-23T22:05:00+08:00",
+          "localizedDescription": "• Added on-device Compatibility Doctor & sanitized AI Repair Prompt generator in Game Details, in-game menu, and launch error sheet with safe one-tap fixes (startup.tjs, encoding, duplicate .FWP cleanup)\n• Completed diagnostics pipeline across all 10 engines and Mode C WKWebView (CMVS shim logging, always-on 120-line in-memory ring buffer, 15s RAM footprint sampling, immediate crash/error flush, JS & 404 resource logging)\n• Added native optional Pk/Mosic.pk support in AriaSCMVS with isolated cache and zero modification to original archives",
+          "downloadURL": "https://github.com/AsahiYi/AriaS/releases/download/v0.3.7/AriaS-0.3.7-unsigned.ipa",
+          "size": 220387165,
+          "sha256": "778b30b7e22e74a210a7ee0c564a2f4a17daae72b578d453e1d474b24077eaee",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.3.6",
           "buildVersion": "39",
           "date": "2026-12-20T01:50:00+08:00",
@@ -53,6 +63,17 @@
     }
   ],
   "news": [
+    {
+      "title": "AriaS v0.3.7 Public Release",
+      "identifier": "arias-release-0-3-7",
+      "caption": "On-device Compatibility Doctor & AI repair prompt generator, complete 10-engine + WKWebView diagnostics, and CMVS patch cache upgrade.",
+      "date": "2026-12-23T22:05:00+08:00",
+      "tintColor": "#9E82B3",
+      "imageURL": "https://raw.githubusercontent.com/AsahiYi/AriaS/main/docs/screenshots/hero-showcase.jpg",
+      "notify": true,
+      "url": "https://github.com/AsahiYi/AriaS/releases/tag/v0.3.7",
+      "appID": "com.lilasgal.app"
+    },
     {
       "title": "AriaS v0.3.6 Public Release",
       "identifier": "arias-release-0-3-6",

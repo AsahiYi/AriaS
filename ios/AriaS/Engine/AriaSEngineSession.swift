@@ -93,21 +93,36 @@ private enum AriaSCoreLoader {
     private static var logCounter: Int = 0
 
     private static let diagEmit: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<AriaSEngineLogRecord>?) -> Void = { _, recordPtr in
-        guard LaunchDiagnostics.isEnabled, let record = recordPtr?.pointee else { return }
+        // Always capture ERROR/WARN into LaunchDiagnostics' always-on 120-line in-memory ring
+        // (zero disk I/O when Debug is off) so Compatibility Doctor has real failure context.
+        guard let record = recordPtr?.pointee else { return }
+        let debugOn = LaunchDiagnostics.isEnabled
+        let isErrOrWarn = (record.level == UInt32(AriaSEngineLOG_ERROR) || record.level == UInt32(AriaSEngineLOG_WARN))
+        guard debugOn || isErrOrWarn else { return }
         let msg = AriaSCoreLoader.decodeBytes(record.message)
         if msg.isEmpty { return }
         let target = AriaSCoreLoader.decodeBytes(record.target)
         let prefix = target.isEmpty ? "core" : target
         switch record.level {
         case UInt32(AriaSEngineLOG_ERROR):
-            AriaSCoreLoader.logger.error("[\(prefix, privacy: .public)] \(msg, privacy: .public)")
+            if debugOn { AriaSCoreLoader.logger.error("[\(prefix, privacy: .public)] \(msg, privacy: .public)") }
             LaunchDiagnostics.log("[ERR][\(prefix)] \(msg)")
         case UInt32(AriaSEngineLOG_WARN):
-            AriaSCoreLoader.logger.warning("[\(prefix, privacy: .public)] \(msg, privacy: .public)")
+            if debugOn { AriaSCoreLoader.logger.warning("[\(prefix, privacy: .public)] \(msg, privacy: .public)") }
             LaunchDiagnostics.log("[WARN][\(prefix)] \(msg)")
         default:
             AriaSCoreLoader.logger.info("[\(prefix, privacy: .public)] \(msg, privacy: .public)")
-            let isImportant = msg.contains("ARIAS_ENGINE_") || msg.contains("SHINKI_EMU_") || msg.contains("KRKR_")
+            let isImportant = msg.contains("ARIAS_ENGINE_")
+                || msg.contains("EMU_")
+                || msg.contains("KRKR_")
+                || msg.contains("UNIFIED_")
+                || msg.contains("LEAF_")
+                || msg.contains("CMVS_")
+                || msg.contains("ARTEMIS_")
+                || msg.contains("SIGLUS_")
+                || msg.contains("ETHORNELL_")
+                || msg.contains("RFVP_")
+                || msg.contains("SENA_")
             let isShaderOrPathNoise = prefix.hasPrefix("naga")
                 || prefix.hasPrefix("wgpu")
                 || msg.contains("Rebuilding Auto Path Table")
@@ -118,7 +133,7 @@ private enum AriaSCoreLoader {
             var shouldRecord = isImportant
             if !shouldRecord {
                 AriaSCoreLoader.logLock.lock()
-                if AriaSCoreLoader.logCounter < 1200 {
+                if AriaSCoreLoader.logCounter < 2400 {
                     AriaSCoreLoader.logCounter += 1
                     shouldRecord = true
                 }
@@ -758,7 +773,13 @@ final class AriaSEngineSession: ObservableObject {
                    loadedCore.configFields.contains(where: { $0.id == "game_uuid" && $0.valueKind == UInt32(AriaSEngineVALUE_STRING) }) {
                     matchedConfigPairs.append(("game_uuid", UInt32(AriaSEngineVALUE_STRING), gameID.uuidString))
                 }
-                LaunchDiagnostics.log("Step 5/5 open() start configCount=\(matchedConfigPairs.count) drawable=\(initialWidth)x\(initialHeight)@\(scale)")
+                let cfgSummary = matchedConfigPairs.map { pair -> String in
+                    let val = pair.0.lowercased().contains("font")
+                        ? URL(fileURLWithPath: pair.2).lastPathComponent
+                        : pair.2
+                    return "\(pair.0)=\(val)"
+                }.joined(separator: ", ")
+                LaunchDiagnostics.log("Step 5/5 open() start configCount=\(matchedConfigPairs.count) [\(cfgSummary)] drawable=\(initialWidth)x\(initialHeight)@\(scale)")
 
                 let pathUTF8 = Array(gameRootURL.path.utf8)
                 var openResult = AriaSEngineOpenResult()
